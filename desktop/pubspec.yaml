@@ -1,0 +1,64 @@
+name: inventroy_desktop
+description: Inventroy — Offline-first inventory management system (Windows Desktop)
+version: 1.0.0+1
+
+publish_to: none
+
+environment:
+  sdk: '>=3.11.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # ── State Management ──────────────────────────────────────────────
+  flutter_riverpod: ^2.6.1
+  riverpod_annotation: ^2.6.1
+
+  # ── Local Database (SQLite with type-safe DSL) ────────────────────
+  drift: ^2.20.3
+  drift_flutter: ^0.2.4
+  sqlite3_flutter_libs: ^0.5.29
+
+  # ── Network ───────────────────────────────────────────────────────
+  dio: ^5.7.0
+  web_socket_channel: ^3.0.1
+
+  # ── Secure Storage ────────────────────────────────────────────────
+  shared_preferences: ^2.3.3        # stores non-sensitive prefs
+
+  # ── Routing ───────────────────────────────────────────────────────
+  go_router: ^14.3.0
+
+  # ── Utils ─────────────────────────────────────────────────────────
+  uuid: ^4.5.1
+  intl: ^0.19.0
+  path_provider: ^2.1.5
+  path: ^1.9.0
+
+  # ── Code Generation Annotations ───────────────────────────────────
+  freezed_annotation: ^2.4.4
+  json_annotation: ^4.9.0
+
+  # ── UI ────────────────────────────────────────────────────────────
+  fl_chart: ^0.68.0
+  google_fonts: ^6.2.1
+  badges: ^3.1.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  # Code generation
+  build_runner: ^2.4.13
+  riverpod_generator: ^2.6.1
+  drift_dev: ^2.20.3
+  freezed: ^2.5.7
+  json_serializable: ^6.8.0
+
+  # Testing
+  mocktail: ^1.0.4
+
+flutter:
+  uses-material-design: true
+  generate: true

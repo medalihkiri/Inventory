@@ -1,0 +1,66 @@
+version: '3.9'
+
+# ─────────────────────────────────────────────
+# Inventroy — Local Development Stack
+# ─────────────────────────────────────────────
+# Usage:
+#   cp backend/.env.example backend/.env   ← first time only
+#   docker compose up -d
+# ─────────────────────────────────────────────
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: inventroy_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DB_USER:-inventroy}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-inventroy_dev_secret_CHANGE_IN_PROD}
+      POSTGRES_DB: ${DB_NAME:-inventroy_db}
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-inventroy} -d ${DB_NAME:-inventroy_db}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    networks:
+      - inventroy_net
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.dev
+    container_name: inventroy_backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      NODE_ENV: development
+      PORT: 3000
+      DATABASE_URL: postgresql://${DB_USER:-inventroy}:${DB_PASSWORD:-inventroy_dev_secret_CHANGE_IN_PROD}@postgres:5432/${DB_NAME:-inventroy_db}
+      JWT_SECRET: ${JWT_SECRET:-development_jwt_secret_must_be_32_chars_min}
+      JWT_ACCESS_EXPIRES: 15m
+      JWT_REFRESH_EXPIRES: 30d
+      LOG_LEVEL: debug
+      CORS_ORIGIN: ${CORS_ORIGIN:-*}
+      RATE_LIMIT_MAX: 200
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./backend/src:/app/src:delegated
+      - /app/node_modules
+    networks:
+      - inventroy_net
+
+networks:
+  inventroy_net:
+    driver: bridge
+
+volumes:
+  postgres_data:
+    driver: local

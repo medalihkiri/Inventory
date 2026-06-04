@@ -1,0 +1,44 @@
+# ─── Render Deployment Configuration ───────────────────────────
+# https://render.com/docs/yaml-spec
+# Deploy with: connect this repo to Render and it will auto-detect.
+# ────────────────────────────────────────────────────────────────
+
+services:
+  - type: web
+    name: inventroy-backend
+    env: node
+    region: frankfurt  # closest to TN; change to oregon if needed
+    plan: free         # upgrade to standard when ready
+    rootDir: backend
+    buildCommand: npm install && npm run migrate
+    startCommand: node src/server.js
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: inventroy-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_ACCESS_EXPIRES
+        value: 15m
+      - key: JWT_REFRESH_EXPIRES
+        value: 30d
+      - key: LOG_LEVEL
+        value: info
+      - key: RATE_LIMIT_MAX
+        value: 100
+      - key: AUTH_RATE_LIMIT_MAX
+        value: 10
+      - key: CORS_ORIGIN
+        value: "*"  # Replace with your Flutter app origin after deployment
+
+databases:
+  - name: inventroy-db
+    databaseName: inventroy
+    user: inventroy
+    plan: free  # Render free Postgres (90 days, then upgrade)
+    region: frankfurt
