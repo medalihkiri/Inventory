@@ -5,11 +5,10 @@ Multi-tenant inventory and point-of-sale platform built with a **Node.js + Fasti
 ## Architecture
 
 ```
-INVENTROY/
+Inventory/
 ├── backend/      Node.js + Fastify API (REST + WebSocket + PostgreSQL)
 ├── desktop/      Flutter Windows App (offline-first POS via Drift + Riverpod)
-├── scanner/      Mobile PWA (webcam barcode scanning)
-└── docs/         Schema, sync protocol, API docs
+└── scanner/      Mobile PWA (webcam barcode scanning)
 ```
 
 ## How to Use
