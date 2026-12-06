@@ -14,7 +14,7 @@ export const registerSchema = z.object({
 });
 
 export const loginSchema = z.object({
-  email:      z.string().email().toLowerCase().trim(),
+  email:      z.string().min(1).trim(),
   password:   z.string().min(1),
   deviceName: z.string().min(1).max(80).trim().optional().default('Desktop'),
   deviceId:   z.string().uuid().optional(),  // existing device ID for refresh

@@ -1,73 +1,45 @@
-# 📦 Inventroy — Offline-First Inventory Management System
+# Inventroy — Offline-First Inventory & POS System
 
-> Multi-tenant, production-grade inventory system for Tunisian merchants.
-> Works fully offline. Syncs safely. Deployable on Render.
+Multi-tenant inventory and point-of-sale platform built with a **Node.js + Fastify** API, **Flutter** offline-first Windows desktop POS, and a mobile barcode-scanner **PWA**.
 
----
-
-## 🏗️ Architecture
+## Architecture
 
 ```
 INVENTROY/
-├── backend/      Node.js + Fastify API (REST + WebSocket)
-├── desktop/      Flutter Windows App (offline-first POS)
-├── scanner/      Mobile PWA (barcode camera scanning)
+├── backend/      Node.js + Fastify API (REST + WebSocket + PostgreSQL)
+├── desktop/      Flutter Windows App (offline-first POS via Drift + Riverpod)
+├── scanner/      Mobile PWA (webcam barcode scanning)
 └── docs/         Schema, sync protocol, API docs
 ```
 
----
-
-## 🚀 Quick Start — Local Development
+## How to Use
 
 ### Prerequisites
-- [Docker Desktop](https://www.docker.com/products/docker-desktop/)
-- [Node.js ≥ 20](https://nodejs.org/)
-- [Flutter 3.41+](https://flutter.dev/)
+- Docker Desktop, Node.js `>= 20`, Flutter `3.41+`
 
 ### 1. Start PostgreSQL + Backend
 
 ```bash
-# Clone & enter project
-cd INVENTROY
-
-# Copy environment file
 cp backend/.env.example backend/.env
-
-# Edit backend/.env — set a strong JWT_SECRET at minimum
-# JWT_SECRET must be 32+ characters
-
-# Start database + backend
+# Set JWT_SECRET (32+ chars) in backend/.env
 docker compose up -d
-
-# Verify backend is running
 curl http://localhost:3000/health
 ```
 
-### 2. Start Flutter Desktop App
+### 2. Launch Flutter Desktop POS
 
 ```bash
 cd desktop
-
-# Install dependencies
 flutter pub get
-
-# Run code generation (Drift + Riverpod)
 flutter pub run build_runner build --delete-conflicting-outputs
-
-# Launch on Windows
 flutter run -d windows
 ```
 
-### 3. Serve Scanner PWA
+### 3. Serve Mobile Barcode Scanner PWA
 
 ```bash
-# In a new terminal — serve scanner over HTTPS (required for camera)
-# Option A: Use npx serve with HTTPS (quick)
 cd scanner
 npx serve . -l 5000
-
-# Option B: Deploy to Netlify drag-and-drop for real HTTPS
-# Just drag the scanner/ folder to netlify.com/drop
 ```
 
 ---
